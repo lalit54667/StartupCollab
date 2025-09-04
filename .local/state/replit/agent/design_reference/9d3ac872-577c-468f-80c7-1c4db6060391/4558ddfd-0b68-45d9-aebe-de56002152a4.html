@@ -1,0 +1,2869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Collaboration Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "system-ui", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(217 91% 60%);
+            --primary-foreground: hsl(0 0% 98%);
+            --secondary: hsl(160 84% 39%);
+            --secondary-foreground: hsl(0 0% 98%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(24 95% 53%);
+            --accent-foreground: hsl(0 0% 98%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(217 91% 60%);
+            --radius: 8px;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans">
+    <!-- Navigation -->
+    <nav class="bg-card shadow-sm border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-xl font-bold text-primary">StartupConnect</h1>
+                    </div>
+                    <div class="hidden md:block">
+                        <div class="ml-10 flex items-baseline space-x-4">
+                            <a href="#home" class="nav-link active" data-section="home">Home</a>
+                            <a href="#about" class="nav-link" data-section="about">About</a>
+                            <a href="#features" class="nav-link" data-section="features">Features</a>
+                            <a href="#pricing" class="nav-link" data-section="pricing">Pricing</a>
+                            <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button class="btn-secondary" onclick="showLogin()">Login</button>
+                    <button class="btn-primary" onclick="showSignup()">Get Started</button>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-foreground hover:text-primary">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-card shadow-lg">
+                <a href="#home" class="mobile-nav-link" data-section="home">Home</a>
+                <a href="#about" class="mobile-nav-link" data-section="about">About</a>
+                <a href="#features" class="mobile-nav-link" data-section="features">Features</a>
+                <a href="#pricing" class="mobile-nav-link" data-section="pricing">Pricing</a>
+                <a href="#contact" class="mobile-nav-link" data-section="contact">Contact</a>
+                <div class="pt-4 pb-3 space-y-2">
+                    <button class="btn-secondary w-full" onclick="showLogin()">Login</button>
+                    <button class="btn-primary w-full" onclick="showSignup()">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground mb-6">
+                        Connecting Entrepreneurs, <br>
+                        <span class="text-primary">Investors & Mentors</span> <br>
+                        <span class="text-secondary">with AI</span>
+                    </h1>
+                    <p class="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto">
+                        India's first AI-powered platform that matches startups with the right investors and mentors. 
+                        Turn your ideas into successful ventures with smart connections and expert guidance.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                        <button class="btn-primary text-lg px-8 py-3" onclick="showSignup()">
+                            Start Your Journey <i class="fas fa-rocket ml-2"></i>
+                        </button>
+                        <button class="btn-outline text-lg px-8 py-3">
+                            Watch Demo <i class="fas fa-play ml-2"></i>
+                        </button>
+                    </div>
+                    <div class="mt-12 flex justify-center">
+                        <!-- Hero illustration placeholder -->
+                        <!-- Modern startup collaboration illustration showing diverse people connecting -->
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600" alt="Team collaboration and networking" class="rounded-2xl shadow-2xl max-w-4xl w-full" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="bg-card py-16 px-4 sm:px-6 lg:px-8 border-t border-border">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-primary mb-2">10K+</div>
+                        <div class="text-muted-foreground">Entrepreneurs</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-secondary mb-2">2.5K+</div>
+                        <div class="text-muted-foreground">Investors</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-accent mb-2">5K+</div>
+                        <div class="text-muted-foreground">Mentors</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-foreground mb-2">₹500Cr+</div>
+                        <div class="text-muted-foreground">Funding Raised</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                        Empowering India's Startup Ecosystem
+                    </h2>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                        We're building the bridge between brilliant ideas and the resources they need to thrive. 
+                        Our AI-powered platform understands the unique challenges of the Indian startup landscape.
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <!-- Startup ecosystem illustration -->
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Modern office space with startup teams collaborating" class="rounded-xl shadow-lg w-full" />
+                    </div>
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-primary/10 p-3 rounded-lg">
+                                <i class="fas fa-bullseye text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Our Mission</h3>
+                                <p class="text-muted-foreground">To democratize access to funding and mentorship for every entrepreneur in India, regardless of their background or location.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-secondary/10 p-3 rounded-lg">
+                                <i class="fas fa-eye text-secondary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Our Vision</h3>
+                                <p class="text-muted-foreground">To create a thriving startup ecosystem where innovative ideas get the support they need to transform into successful businesses.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-accent/10 p-3 rounded-lg">
+                                <i class="fas fa-heart text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold mb-2">Our Values</h3>
+                                <p class="text-muted-foreground">Transparency, innovation, inclusivity, and a commitment to building sustainable business relationships.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="bg-muted py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                        Powerful Features for Every Stakeholder
+                    </h2>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                        Our platform combines cutting-edge AI with deep market insights to create meaningful connections
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- AI Matching Feature -->
+                    <div class="feature-card">
+                        <div class="bg-primary/10 p-4 rounded-lg w-fit mb-6">
+                            <i class="fas fa-brain text-primary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">AI-Powered Matching</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Our advanced algorithms analyze compatibility based on industry, stage, investment thesis, and personality traits.
+                        </p>
+                        <ul class="text-sm text-muted-foreground space-y-2">
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Smart investor-startup matching</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Mentor-entrepreneur pairing</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Compatibility scoring</li>
+                        </ul>
+                    </div>
+
+                    <!-- Idea Pitching Feature -->
+                    <div class="feature-card">
+                        <div class="bg-accent/10 p-4 rounded-lg w-fit mb-6">
+                            <i class="fas fa-lightbulb text-accent text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Idea Pitching Platform</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Present your startup ideas with rich media, get community feedback, and attract potential investors.
+                        </p>
+                        <ul class="text-sm text-muted-foreground space-y-2">
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Rich media presentations</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Community voting system</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Investor discovery</li>
+                        </ul>
+                    </div>
+
+                    <!-- Mentorship Feature -->
+                    <div class="feature-card">
+                        <div class="bg-secondary/10 p-4 rounded-lg w-fit mb-6">
+                            <i class="fas fa-user-tie text-secondary text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Expert Mentorship</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Connect with industry veterans who can guide you through challenges and accelerate your growth.
+                        </p>
+                        <ul class="text-sm text-muted-foreground space-y-2">
+                            <li><i class="fas fa-check text-secondary mr-2"></i>1:1 mentorship sessions</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Group workshops</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Resource library</li>
+                        </ul>
+                    </div>
+
+                    <!-- Gamification Feature -->
+                    <div class="feature-card">
+                        <div class="bg-purple-500/10 p-4 rounded-lg w-fit mb-6">
+                            <i class="fas fa-trophy text-purple-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Gamified Experience</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Earn points, unlock badges, and climb leaderboards as you engage with the startup community.
+                        </p>
+                        <ul class="text-sm text-muted-foreground space-y-2">
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Achievement badges</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Community leaderboards</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Rewards program</li>
+                        </ul>
+                    </div>
+
+                    <!-- Regional Language Feature -->
+                    <div class="feature-card">
+                        <div class="bg-orange-500/10 p-4 rounded-lg w-fit mb-6">
+                            <i class="fas fa-language text-orange-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Regional Language Support</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Break language barriers with support for Hindi, Tamil, Telugu, Bengali, and 8 other Indian languages.
+                        </p>
+                        <ul class="text-sm text-muted-foreground space-y-2">
+                            <li><i class="fas fa-check text-secondary mr-2"></i>12 Indian languages</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>AI translation</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Localized content</li>
+                        </ul>
+                    </div>
+
+                    <!-- Analytics Feature -->
+                    <div class="feature-card">
+                        <div class="bg-blue-500/10 p-4 rounded-lg w-fit mb-6">
+                            <i class="fas fa-chart-line text-blue-500 text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-4">Smart Analytics</h3>
+                        <p class="text-muted-foreground mb-4">
+                            Track your progress, analyze market trends, and make data-driven decisions for your startup.
+                        </p>
+                        <ul class="text-sm text-muted-foreground space-y-2">
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Performance metrics</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Market insights</li>
+                            <li><i class="fas fa-check text-secondary mr-2"></i>Growth tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                        Simple, Transparent Pricing
+                    </h2>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                        Start for free and upgrade when you're ready to supercharge your startup journey
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Free Plan -->
+                    <div class="pricing-card border-2 border-border">
+                        <div class="p-8">
+                            <div class="text-center mb-8">
+                                <h3 class="text-2xl font-bold mb-2">Starter</h3>
+                                <div class="text-4xl font-bold text-foreground mb-2">₹0</div>
+                                <div class="text-muted-foreground">Forever free</div>
+                            </div>
+                            
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Basic AI matching (5 matches/month)</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Post up to 2 startup ideas</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Community access</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Basic analytics</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Email support</span>
+                                </li>
+                            </ul>
+                            
+                            <button class="btn-outline w-full" onclick="showSignup()">Get Started Free</button>
+                        </div>
+                    </div>
+
+                    <!-- Premium Plan -->
+                    <div class="pricing-card border-2 border-primary bg-primary/5 relative">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium">Most Popular</span>
+                        </div>
+                        <div class="p-8">
+                            <div class="text-center mb-8">
+                                <h3 class="text-2xl font-bold mb-2">Premium</h3>
+                                <div class="text-4xl font-bold text-primary mb-2">₹199</div>
+                                <div class="text-muted-foreground">per month</div>
+                            </div>
+                            
+                            <ul class="space-y-4 mb-8">
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Unlimited AI matching</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Unlimited idea posts</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Priority mentorship access</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Advanced analytics & insights</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Investor pitch tools</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>24/7 priority support</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-check text-secondary mr-3"></i>
+                                    <span>Regional language support</span>
+                                </li>
+                            </ul>
+                            
+                            <button class="btn-primary w-full" onclick="showSignup()">Start Premium Trial</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <p class="text-muted-foreground mb-4">Need something custom for your organization?</p>
+                    <button class="btn-secondary">Contact Sales</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="bg-muted py-20 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                        Success Stories from Our Community
+                    </h2>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                        Hear from entrepreneurs, investors, and mentors who've built meaningful connections on our platform
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 - Entrepreneur -->
+                    <div class="testimonial-card">
+                        <div class="mb-6">
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-foreground leading-relaxed">
+                                "Within 2 weeks of posting my fintech startup idea, I was connected with 3 relevant investors. 
+                                The AI matching is incredibly accurate - it understood my vision better than I expected."
+                            </p>
+                        </div>
+                        <div class="flex items-center">
+                            <!-- Professional Indian entrepreneur headshot -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Entrepreneur success story" class="w-12 h-12 rounded-full mr-4" />
+                            <div>
+                                <div class="font-semibold">Rahul Sharma</div>
+                                <div class="text-sm text-muted-foreground">Founder, PayNext</div>
+                                <div class="flex items-center mt-1">
+                                    <div class="bg-primary/20 text-primary px-2 py-1 rounded-full text-xs">Entrepreneur</div>
+                                    <div class="bg-secondary/20 text-secondary px-2 py-1 rounded-full text-xs ml-2">₹2.5Cr Raised</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 - Investor -->
+                    <div class="testimonial-card">
+                        <div class="mb-6">
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-foreground leading-relaxed">
+                                "As an angel investor, I was spending too much time filtering opportunities. 
+                                StartupConnect's AI shows me only startups that match my investment criteria. Game changer!"
+                            </p>
+                        </div>
+                        <div class="flex items-center">
+                            <!-- Professional investor headshot -->
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Investor success story" class="w-12 h-12 rounded-full mr-4" />
+                            <div>
+                                <div class="font-semibold">Priya Patel</div>
+                                <div class="text-sm text-muted-foreground">Angel Investor</div>
+                                <div class="flex items-center mt-1">
+                                    <div class="bg-secondary/20 text-secondary px-2 py-1 rounded-full text-xs">Investor</div>
+                                    <div class="bg-accent/20 text-accent px-2 py-1 rounded-full text-xs ml-2">15 Investments</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 - Mentor -->
+                    <div class="testimonial-card">
+                        <div class="mb-6">
+                            <div class="flex text-yellow-400 mb-4">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-foreground leading-relaxed">
+                                "I've mentored 50+ entrepreneurs through this platform. The matching algorithm ensures 
+                                I work with founders who genuinely need my expertise. Very fulfilling experience."
+                            </p>
+                        </div>
+                        <div class="flex items-center">
+                            <!-- Professional mentor headshot -->
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="Mentor success story" class="w-12 h-12 rounded-full mr-4" />
+                            <div>
+                                <div class="font-semibold">Arjun Singh</div>
+                                <div class="text-sm text-muted-foreground">Ex-CTO, TechCorp</div>
+                                <div class="flex items-center mt-1">
+                                    <div class="bg-accent/20 text-accent px-2 py-1 rounded-full text-xs">Mentor</div>
+                                    <div class="bg-purple-500/20 text-purple-500 px-2 py-1 rounded-full text-xs ml-2">Top Rated</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Impact Stats -->
+                <div class="mt-16 text-center">
+                    <div class="bg-card rounded-xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold mb-8">Platform Impact</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                            <div>
+                                <div class="text-3xl font-bold text-primary mb-2">2,500+</div>
+                                <div class="text-muted-foreground text-sm">Successful Matches</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-secondary mb-2">₹150Cr+</div>
+                                <div class="text-muted-foreground text-sm">Funding Facilitated</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-accent mb-2">750+</div>
+                                <div class="text-muted-foreground text-sm">Startups Funded</div>
+                            </div>
+                            <div>
+                                <div class="text-3xl font-bold text-purple-500 mb-2">95%</div>
+                                <div class="text-muted-foreground text-sm">Satisfaction Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="bg-gradient-to-r from-primary to-secondary py-20 px-4 sm:px-6 lg:px-8 text-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+                    Ready to Transform Your Startup Journey?
+                </h2>
+                <p class="text-xl mb-8 opacity-90">
+                    Join thousands of entrepreneurs, investors, and mentors who are building the future of Indian startups
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-white text-primary hover:bg-gray-100 px-8 py-3 rounded-lg font-semibold text-lg transition-colors" onclick="showSignup()">
+                        Get Started Free <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                    <button class="border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-3 rounded-lg font-semibold text-lg transition-colors">
+                        Schedule Demo <i class="fas fa-calendar ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-card border-t border-border py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-2xl font-bold text-primary mb-4">StartupConnect</h3>
+                    <p class="text-muted-foreground mb-6 max-w-md">
+                        Empowering India's startup ecosystem by connecting entrepreneurs with the right investors and mentors through AI-powered matching.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-muted-foreground hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="#features" class="text-muted-foreground hover:text-primary transition-colors">Features</a></li>
+                        <li><a href="#pricing" class="text-muted-foreground hover:text-primary transition-colors">Pricing</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Resources</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-semibold mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-border mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-muted-foreground mb-4 md:mb-0">
+                        © 2024 StartupConnect. All rights reserved.
+                    </div>
+                    <div class="text-muted-foreground">
+                        Made in India with ❤️ for Indian startups
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="text-2xl font-bold">Welcome Back</h3>
+                <button onclick="closeModal('login-modal')" class="text-muted-foreground hover:text-foreground">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="space-y-6" data-implementation="Should handle authentication logic">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email Address</label>
+                        <input type="email" placeholder="your@email.com" class="form-input" data-mock="true">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Password</label>
+                        <input type="password" placeholder="Enter your password" class="form-input" data-mock="true">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-border" data-mock="true">
+                            <span class="ml-2 text-sm">Remember me</span>
+                        </label>
+                        <a href="#" class="text-primary text-sm hover:underline">Forgot Password?</a>
+                    </div>
+                    <button type="button" class="btn-primary w-full" onclick="simulateLogin()" data-event="click:handleLogin">
+                        Sign In
+                    </button>
+                </form>
+                <div class="mt-6 text-center">
+                    <p class="text-muted-foreground">Don't have an account? 
+                        <a href="#" onclick="closeModal('login-modal'); showSignup()" class="text-primary hover:underline">Sign up</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signup-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="text-2xl font-bold">Join StartupConnect</h3>
+                <button onclick="closeModal('signup-modal')" class="text-muted-foreground hover:text-foreground">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <!-- Role Selection -->
+                <div id="role-selection" class="space-y-4">
+                    <h4 class="font-semibold mb-4">Choose your role:</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <button class="role-option" onclick="selectRole('entrepreneur')" data-role="entrepreneur">
+                            <div class="bg-primary/10 p-4 rounded-lg mb-4">
+                                <i class="fas fa-lightbulb text-primary text-2xl"></i>
+                            </div>
+                            <h5 class="font-semibold mb-2">Entrepreneur</h5>
+                            <p class="text-sm text-muted-foreground">I have a startup idea and need funding/mentorship</p>
+                        </button>
+                        <button class="role-option" onclick="selectRole('investor')" data-role="investor">
+                            <div class="bg-secondary/10 p-4 rounded-lg mb-4">
+                                <i class="fas fa-chart-line text-secondary text-2xl"></i>
+                            </div>
+                            <h5 class="font-semibold mb-2">Investor</h5>
+                            <p class="text-sm text-muted-foreground">I want to discover and invest in promising startups</p>
+                        </button>
+                        <button class="role-option" onclick="selectRole('mentor')" data-role="mentor">
+                            <div class="bg-accent/10 p-4 rounded-lg mb-4">
+                                <i class="fas fa-user-tie text-accent text-2xl"></i>
+                            </div>
+                            <h5 class="font-semibold mb-2">Mentor</h5>
+                            <p class="text-sm text-muted-foreground">I want to guide and support entrepreneurs</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Signup Form -->
+                <div id="signup-form" class="hidden space-y-6">
+                    <div class="text-center mb-6">
+                        <div id="selected-role-display" class="inline-flex items-center bg-primary/10 px-4 py-2 rounded-full">
+                            <i id="role-icon" class="fas fa-lightbulb text-primary mr-2"></i>
+                            <span id="role-text" class="font-medium">Entrepreneur</span>
+                            <button onclick="goBackToRoleSelection()" class="ml-2 text-muted-foreground hover:text-foreground">
+                                <i class="fas fa-edit text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <form class="space-y-4" data-implementation="Should handle user registration">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">First Name</label>
+                                <input type="text" placeholder="John" class="form-input" data-mock="true">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Last Name</label>
+                                <input type="text" placeholder="Doe" class="form-input" data-mock="true">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email Address</label>
+                            <input type="email" placeholder="john@example.com" class="form-input" data-mock="true">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Password</label>
+                            <input type="password" placeholder="Create a strong password" class="form-input" data-mock="true">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Phone Number</label>
+                            <input type="tel" placeholder="+91 98765 43210" class="form-input" data-mock="true">
+                        </div>
+                        <div>
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-border" data-mock="true">
+                                <span class="ml-2 text-sm">I agree to the Terms of Service and Privacy Policy</span>
+                            </label>
+                        </div>
+                        <button type="button" class="btn-primary w-full" onclick="simulateSignup()" data-event="click:handleSignup">
+                            Create Account
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-muted-foreground">Already have an account? 
+                        <a href="#" onclick="closeModal('signup-modal'); showLogin()" class="text-primary hover:underline">Sign in</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Views -->
+    
+    <!-- @COMPONENT: EntrepreneurDashboard -->
+    <div id="entrepreneur-dashboard" class="dashboard-view hidden">
+        <div class="flex min-h-screen bg-background">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2 class="text-xl font-bold text-primary">StartupConnect</h2>
+                    <div class="text-sm text-muted-foreground">Entrepreneur Dashboard</div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-link active" onclick="showDashboardSection('entrepreneur-overview')">
+                        <i class="fas fa-chart-pie"></i>Overview
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('entrepreneur-profile')">
+                        <i class="fas fa-user"></i>Profile
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('entrepreneur-ideas')">
+                        <i class="fas fa-lightbulb"></i>My Ideas
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('entrepreneur-matches')">
+                        <i class="fas fa-handshake"></i>AI Matches
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('entrepreneur-feedback')">
+                        <i class="fas fa-comments"></i>Feedback & Votes
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('entrepreneur-rewards')">
+                        <i class="fas fa-trophy"></i>Rewards
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button class="btn-outline w-full text-sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 flex flex-col">
+                <!-- Top Bar -->
+                <header class="dashboard-header">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-2xl font-bold" data-bind="user.name">Welcome, Rahul!</h1>
+                            <p class="text-muted-foreground">Let's turn your ideas into reality</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center bg-secondary/10 px-3 py-1 rounded-full">
+                                <i class="fas fa-star text-secondary mr-2"></i>
+                                <span class="font-medium" data-bind="user.points">1,250 Points</span>
+                            </div>
+                            <!-- User profile photo -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="User profile" class="w-10 h-10 rounded-full" />
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Content -->
+                <main class="dashboard-content">
+                    
+                    <!-- Overview Section -->
+                    <div id="entrepreneur-overview" class="dashboard-section">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="stats-card">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground">Posted Ideas</p>
+                                        <p class="text-2xl font-bold">3</p>
+                                    </div>
+                                    <div class="bg-primary/10 p-3 rounded-lg">
+                                        <i class="fas fa-lightbulb text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground">AI Matches</p>
+                                        <p class="text-2xl font-bold">12</p>
+                                    </div>
+                                    <div class="bg-secondary/10 p-3 rounded-lg">
+                                        <i class="fas fa-handshake text-secondary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground">Total Votes</p>
+                                        <p class="text-2xl font-bold">47</p>
+                                    </div>
+                                    <div class="bg-accent/10 p-3 rounded-lg">
+                                        <i class="fas fa-thumbs-up text-accent"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground">Points Earned</p>
+                                        <p class="text-2xl font-bold">1,250</p>
+                                    </div>
+                                    <div class="bg-purple-500/10 p-3 rounded-lg">
+                                        <i class="fas fa-star text-purple-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Recent Matches -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Recent AI Matches</h3>
+                                </div>
+                                <div class="card-content space-y-4">
+                                    <!-- @MAP: recentMatches.map(match => ( -->
+                                    <div class="flex items-center justify-between p-4 border border-border rounded-lg">
+                                        <div class="flex items-center space-x-3">
+                                            <!-- Professional investor headshot -->
+                                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="Investor match" class="w-10 h-10 rounded-full" data-mock="true" />
+                                            <div>
+                                                <p class="font-medium" data-bind="match.name">Priya Patel</p>
+                                                <p class="text-sm text-muted-foreground" data-bind="match.type">Angel Investor</p>
+                                                <div class="flex items-center mt-1">
+                                                    <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full">95% Match</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="btn-primary text-sm" data-event="click:connectWithMatch">Connect</button>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                    
+                                    <div class="flex items-center justify-between p-4 border border-border rounded-lg">
+                                        <div class="flex items-center space-x-3">
+                                            <!-- Professional mentor headshot -->
+                                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="Mentor match" class="w-10 h-10 rounded-full" data-mock="true" />
+                                            <div>
+                                                <p class="font-medium" data-bind="match.name">Arjun Singh</p>
+                                                <p class="text-sm text-muted-foreground" data-bind="match.type">Tech Mentor</p>
+                                                <div class="flex items-center mt-1">
+                                                    <span class="text-xs bg-accent/20 text-accent px-2 py-1 rounded-full">88% Match</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="btn-primary text-sm" data-event="click:connectWithMatch">Connect</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Latest Ideas -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Your Latest Ideas</h3>
+                                </div>
+                                <div class="card-content space-y-4">
+                                    <div class="border border-border rounded-lg p-4">
+                                        <h4 class="font-semibold mb-2" data-bind="idea.title">EcoDelivery Platform</h4>
+                                        <p class="text-sm text-muted-foreground mb-3" data-bind="idea.description">Sustainable last-mile delivery using electric vehicles and AI route optimization</p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-4">
+                                                <span class="text-sm text-secondary flex items-center">
+                                                    <i class="fas fa-thumbs-up mr-1"></i> 23 votes
+                                                </span>
+                                                <span class="text-sm text-muted-foreground flex items-center">
+                                                    <i class="fas fa-comments mr-1"></i> 8 comments
+                                                </span>
+                                            </div>
+                                            <span class="text-xs bg-primary/20 text-primary px-2 py-1 rounded-full">Active</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="border border-border rounded-lg p-4">
+                                        <h4 class="font-semibold mb-2" data-bind="idea.title">HealthTech AI Diagnostics</h4>
+                                        <p class="text-sm text-muted-foreground mb-3" data-bind="idea.description">AI-powered early disease detection using smartphone camera and machine learning</p>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-4">
+                                                <span class="text-sm text-secondary flex items-center">
+                                                    <i class="fas fa-thumbs-up mr-1"></i> 15 votes
+                                                </span>
+                                                <span class="text-sm text-muted-foreground flex items-center">
+                                                    <i class="fas fa-comments mr-1"></i> 5 comments
+                                                </span>
+                                            </div>
+                                            <span class="text-xs bg-accent/20 text-accent px-2 py-1 rounded-full">Draft</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Section -->
+                    <div id="entrepreneur-profile" class="dashboard-section hidden">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Profile Setup</h3>
+                                <p class="text-muted-foreground">Complete your profile to get better AI matches</p>
+                            </div>
+                            <div class="card-content">
+                                <form class="space-y-6" data-implementation="Should handle profile updates">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Industry Focus</label>
+                                            <select class="form-input" data-mock="true">
+                                                <option>Select Industry</option>
+                                                <option>Technology</option>
+                                                <option>Healthcare</option>
+                                                <option>E-commerce</option>
+                                                <option>Fintech</option>
+                                                <option>Education</option>
+                                                <option>Agriculture</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Startup Stage</label>
+                                            <select class="form-input" data-mock="true">
+                                                <option>Select Stage</option>
+                                                <option>Idea Stage</option>
+                                                <option>MVP Development</option>
+                                                <option>Product Launch</option>
+                                                <option>Growth Stage</option>
+                                                <option>Scaling</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Skills & Expertise</label>
+                                        <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                <span class="text-sm">Product Development</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                <span class="text-sm">Marketing</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                <span class="text-sm">Sales</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                <span class="text-sm">Technology</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                <span class="text-sm">Finance</span>
+                                            </label>
+                                            <label class="flex items-center">
+                                                <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                <span class="text-sm">Operations</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Goals & Objectives</label>
+                                        <textarea rows="4" placeholder="What are your main goals? What kind of support are you looking for?" class="form-input" data-mock="true"></textarea>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Location</label>
+                                            <input type="text" placeholder="Bangalore, India" class="form-input" data-mock="true">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Years of Experience</label>
+                                            <select class="form-input" data-mock="true">
+                                                <option>Select Experience</option>
+                                                <option>0-1 years</option>
+                                                <option>2-5 years</option>
+                                                <option>5-10 years</option>
+                                                <option>10+ years</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="button" class="btn-primary" data-event="click:updateProfile">
+                                        Update Profile
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ideas Section -->
+                    <div id="entrepreneur-ideas" class="dashboard-section hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-2xl font-bold">My Ideas</h2>
+                            <button class="btn-primary" onclick="showNewIdeaForm()">
+                                <i class="fas fa-plus mr-2"></i>Post New Idea
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- @MAP: userIdeas.map(idea => ( -->
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <h3 class="font-semibold" data-bind="idea.title">EcoDelivery Platform</h3>
+                                        <span class="text-xs bg-primary/20 text-primary px-2 py-1 rounded-full" data-bind="idea.status">Active</span>
+                                    </div>
+                                    <p class="text-muted-foreground text-sm mb-4" data-bind="idea.description">
+                                        Sustainable last-mile delivery using electric vehicles and AI route optimization for Indian cities.
+                                    </p>
+                                    <div class="flex items-center justify-between text-sm mb-4">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="text-secondary flex items-center">
+                                                <i class="fas fa-thumbs-up mr-1"></i> <span data-bind="idea.votes">23</span>
+                                            </span>
+                                            <span class="text-muted-foreground flex items-center">
+                                                <i class="fas fa-comments mr-1"></i> <span data-bind="idea.comments">8</span>
+                                            </span>
+                                        </div>
+                                        <span class="text-xs text-muted-foreground" data-bind="idea.category">Green Tech</span>
+                                    </div>
+                                    <div class="text-sm text-muted-foreground mb-4">
+                                        Funding Required: <span class="font-medium text-foreground" data-bind="idea.funding">₹50 Lakhs</span>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button class="btn-secondary text-sm flex-1" data-event="click:editIdea">Edit</button>
+                                        <button class="btn-outline text-sm flex-1" data-event="click:viewIdea">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                            
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <h3 class="font-semibold">HealthTech AI Diagnostics</h3>
+                                        <span class="text-xs bg-accent/20 text-accent px-2 py-1 rounded-full">Draft</span>
+                                    </div>
+                                    <p class="text-muted-foreground text-sm mb-4">
+                                        AI-powered early disease detection using smartphone camera and machine learning algorithms.
+                                    </p>
+                                    <div class="flex items-center justify-between text-sm mb-4">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="text-secondary flex items-center">
+                                                <i class="fas fa-thumbs-up mr-1"></i> 15
+                                            </span>
+                                            <span class="text-muted-foreground flex items-center">
+                                                <i class="fas fa-comments mr-1"></i> 5
+                                            </span>
+                                        </div>
+                                        <span class="text-xs text-muted-foreground">HealthTech</span>
+                                    </div>
+                                    <div class="text-sm text-muted-foreground mb-4">
+                                        Funding Required: <span class="font-medium text-foreground">₹1.2 Crores</span>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button class="btn-secondary text-sm flex-1" data-event="click:editIdea">Edit</button>
+                                        <button class="btn-outline text-sm flex-1" data-event="click:viewIdea">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <div class="card-content">
+                                    <div class="flex justify-between items-start mb-4">
+                                        <h3 class="font-semibold">EdTech Regional Languages</h3>
+                                        <span class="text-xs bg-secondary/20 text-secondary px-2 py-1 rounded-full">Published</span>
+                                    </div>
+                                    <p class="text-muted-foreground text-sm mb-4">
+                                        Online learning platform offering courses in regional Indian languages with AI-powered personalization.
+                                    </p>
+                                    <div class="flex items-center justify-between text-sm mb-4">
+                                        <div class="flex items-center space-x-3">
+                                            <span class="text-secondary flex items-center">
+                                                <i class="fas fa-thumbs-up mr-1"></i> 31
+                                            </span>
+                                            <span class="text-muted-foreground flex items-center">
+                                                <i class="fas fa-comments mr-1"></i> 12
+                                            </span>
+                                        </div>
+                                        <span class="text-xs text-muted-foreground">Education</span>
+                                    </div>
+                                    <div class="text-sm text-muted-foreground mb-4">
+                                        Funding Required: <span class="font-medium text-foreground">₹75 Lakhs</span>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button class="btn-secondary text-sm flex-1" data-event="click:editIdea">Edit</button>
+                                        <button class="btn-outline text-sm flex-1" data-event="click:viewIdea">View Details</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- New Idea Form Modal -->
+                        <div id="new-idea-modal" class="modal-overlay hidden">
+                            <div class="modal-content max-w-2xl">
+                                <div class="modal-header">
+                                    <h3 class="text-2xl font-bold">Post New Startup Idea</h3>
+                                    <button onclick="closeModal('new-idea-modal')" class="text-muted-foreground hover:text-foreground">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div class="modal-body">
+                                    <form class="space-y-6" data-implementation="Should handle idea creation">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Idea Title</label>
+                                            <input type="text" placeholder="Give your idea a catchy name" class="form-input" data-mock="true">
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Description</label>
+                                            <textarea rows="4" placeholder="Describe your startup idea, the problem it solves, and your solution" class="form-input" data-mock="true"></textarea>
+                                        </div>
+                                        
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-sm font-medium mb-2">Category</label>
+                                                <select class="form-input" data-mock="true">
+                                                    <option>Select Category</option>
+                                                    <option>Technology</option>
+                                                    <option>Healthcare</option>
+                                                    <option>Education</option>
+                                                    <option>Fintech</option>
+                                                    <option>E-commerce</option>
+                                                    <option>Green Tech</option>
+                                                    <option>Agriculture</option>
+                                                    <option>Food & Beverage</option>
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium mb-2">Funding Required</label>
+                                                <input type="text" placeholder="₹10 Lakhs" class="form-input" data-mock="true">
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Target Market</label>
+                                            <input type="text" placeholder="Who are your target customers?" class="form-input" data-mock="true">
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Current Stage</label>
+                                            <select class="form-input" data-mock="true">
+                                                <option>Idea Stage</option>
+                                                <option>Market Research</option>
+                                                <option>MVP Development</option>
+                                                <option>Beta Testing</option>
+                                                <option>Ready for Launch</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="flex justify-end space-x-4">
+                                            <button type="button" class="btn-outline" onclick="closeModal('new-idea-modal')">Cancel</button>
+                                            <button type="button" class="btn-primary" data-event="click:saveIdea">Post Idea</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Matches Section -->
+                    <div id="entrepreneur-matches" class="dashboard-section hidden">
+                        <h2 class="text-2xl font-bold mb-6">AI Matches</h2>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Investor Matches -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Investor Matches</h3>
+                                    <span class="text-sm text-muted-foreground">Based on your industry and funding needs</span>
+                                </div>
+                                <div class="card-content space-y-4">
+                                    <!-- @MAP: investorMatches.map(investor => ( -->
+                                    <div class="border border-border rounded-lg p-4">
+                                        <div class="flex items-start space-x-4">
+                                            <!-- Professional investor headshot -->
+                                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" alt="Investor match" class="w-15 h-15 rounded-full" />
+                                            <div class="flex-1">
+                                                <div class="flex items-center justify-between mb-2">
+                                                    <h4 class="font-semibold" data-bind="investor.name">Priya Patel</h4>
+                                                    <span class="bg-secondary/20 text-secondary px-2 py-1 rounded-full text-xs font-medium">95% Match</span>
+                                                </div>
+                                                <p class="text-sm text-muted-foreground mb-2" data-bind="investor.title">Angel Investor & Former Startup Founder</p>
+                                                <div class="flex items-center space-x-4 text-xs text-muted-foreground mb-3">
+                                                    <span data-bind="investor.focus">Focus: Fintech, HealthTech</span>
+                                                    <span data-bind="investor.ticketSize">Ticket: ₹10L-₹2Cr</span>
+                                                </div>
+                                                <div class="flex items-center space-x-2">
+                                                    <button class="btn-primary text-sm" data-event="click:connectWithInvestor">Connect</button>
+                                                    <button class="btn-outline text-sm" data-event="click:viewProfile">View Profile</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                    
+                                    <div class="border border-border rounded-lg p-4">
+                                        <div class="flex items-start space-x-4">
+                                            <!-- Professional investor headshot -->
+                                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" alt="Investor match" class="w-15 h-15 rounded-full" />
+                                            <div class="flex-1">
+                                                <div class="flex items-center justify-between mb-2">
+                                                    <h4 class="font-semibold">Vikram Mehta</h4>
+                                                    <span class="bg-accent/20 text-accent px-2 py-1 rounded-full text-xs font-medium">88% Match</span>
+                                                </div>
+                                                <p class="text-sm text-muted-foreground mb-2">Partner at Mumbai Angels</p>
+                                                <div class="flex items-center space-x-4 text-xs text-muted-foreground mb-3">
+                                                    <span>Focus: Technology, E-commerce</span>
+                                                    <span>Ticket: ₹25L-₹5Cr</span>
+                                                </div>
+                                                <div class="flex items-center space-x-2">
+                                                    <button class="btn-primary text-sm" data-event="click:connectWithInvestor">Connect</button>
+                                                    <button class="btn-outline text-sm" data-event="click:viewProfile">View Profile</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mentor Matches -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Mentor Matches</h3>
+                                    <span class="text-sm text-muted-foreground">Experts who can guide your startup journey</span>
+                                </div>
+                                <div class="card-content space-y-4">
+                                    <div class="border border-border rounded-lg p-4">
+                                        <div class="flex items-start space-x-4">
+                                            <!-- Professional mentor headshot -->
+                                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=60&h=60" alt="Mentor match" class="w-15 h-15 rounded-full" />
+                                            <div class="flex-1">
+                                                <div class="flex items-center justify-between mb-2">
+                                                    <h4 class="font-semibold">Arjun Singh</h4>
+                                                    <span class="bg-primary/20 text-primary px-2 py-1 rounded-full text-xs font-medium">92% Match</span>
+                                                </div>
+                                                <p class="text-sm text-muted-foreground mb-2">Ex-CTO at TechCorp, Product Expert</p>
+                                                <div class="flex items-center space-x-4 text-xs text-muted-foreground mb-3">
+                                                    <span>Expertise: Product Development, Tech</span>
+                                                    <span>Languages: English, Hindi</span>
+                                                </div>
+                                                <div class="flex items-center space-x-2">
+                                                    <button class="btn-primary text-sm" data-event="click:requestMentorship">Request Mentorship</button>
+                                                    <button class="btn-outline text-sm" data-event="click:viewProfile">View Profile</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="border border-border rounded-lg p-4">
+                                        <div class="flex items-start space-x-4">
+                                            <!-- Professional female mentor headshot -->
+                                            <img src="https://pixabay.com/get/gdcc20c836a15597a59f669f922870bd3b6fa9345bd2b13ec1408a86487c91a2a0f327d1683fafdb57988d5d6d502c2a9261ae909f5e4e1c8ff87fb5899cc1c30_1280.jpg" alt="Mentor match" class="w-15 h-15 rounded-full" />
+                                            <div class="flex-1">
+                                                <div class="flex items-center justify-between mb-2">
+                                                    <h4 class="font-semibold">Kavya Reddy</h4>
+                                                    <span class="bg-secondary/20 text-secondary px-2 py-1 rounded-full text-xs font-medium">90% Match</span>
+                                                </div>
+                                                <p class="text-sm text-muted-foreground mb-2">Marketing Director, Growth Specialist</p>
+                                                <div class="flex items-center space-x-4 text-xs text-muted-foreground mb-3">
+                                                    <span>Expertise: Marketing, Business Development</span>
+                                                    <span>Languages: English, Telugu, Tamil</span>
+                                                </div>
+                                                <div class="flex items-center space-x-2">
+                                                    <button class="btn-primary text-sm" data-event="click:requestMentorship">Request Mentorship</button>
+                                                    <button class="btn-outline text-sm" data-event="click:viewProfile">View Profile</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Section -->
+                    <div id="entrepreneur-feedback" class="dashboard-section hidden">
+                        <h2 class="text-2xl font-bold mb-6">Feedback & Voting</h2>
+                        
+                        <div class="space-y-6">
+                            <!-- @MAP: ideaFeedback.map(idea => ( -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="flex items-center justify-between">
+                                        <h3 class="card-title" data-bind="idea.title">EcoDelivery Platform</h3>
+                                        <div class="flex items-center space-x-4">
+                                            <span class="text-secondary flex items-center">
+                                                <i class="fas fa-thumbs-up mr-1"></i> <span data-bind="idea.votes">23</span>
+                                            </span>
+                                            <span class="text-muted-foreground flex items-center">
+                                                <i class="fas fa-comments mr-1"></i> <span data-bind="idea.comments">8</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-content">
+                                    <div class="space-y-4">
+                                        <!-- Recent Comments -->
+                                        <div class="border border-border rounded-lg p-4">
+                                            <div class="flex items-start space-x-3">
+                                                <!-- Commenter profile photo -->
+                                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="Commenter" class="w-10 h-10 rounded-full" />
+                                                <div class="flex-1">
+                                                    <div class="flex items-center space-x-2 mb-1">
+                                                        <span class="font-medium text-sm" data-bind="comment.author">Priya Patel</span>
+                                                        <span class="text-xs text-muted-foreground" data-bind="comment.role">Angel Investor</span>
+                                                        <span class="text-xs text-muted-foreground" data-bind="comment.time">2 hours ago</span>
+                                                    </div>
+                                                    <p class="text-sm text-foreground" data-bind="comment.text">
+                                                        Great concept! The focus on sustainability is exactly what Indian cities need. 
+                                                        Have you considered partnerships with existing e-commerce platforms?
+                                                    </p>
+                                                    <button class="text-primary text-xs hover:underline mt-1" data-event="click:replyToComment">Reply</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- @END_MAP )) -->
+                                        
+                                        <div class="border border-border rounded-lg p-4">
+                                            <div class="flex items-start space-x-3">
+                                                <!-- Commenter profile photo -->
+                                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="Commenter" class="w-10 h-10 rounded-full" />
+                                                <div class="flex-1">
+                                                    <div class="flex items-center space-x-2 mb-1">
+                                                        <span class="font-medium text-sm">Arjun Singh</span>
+                                                        <span class="text-xs text-muted-foreground">Tech Mentor</span>
+                                                        <span class="text-xs text-muted-foreground">5 hours ago</span>
+                                                    </div>
+                                                    <p class="text-sm text-foreground">
+                                                        The AI route optimization is interesting. What's your approach for handling 
+                                                        India's complex traffic patterns and road conditions?
+                                                    </p>
+                                                    <button class="text-primary text-xs hover:underline mt-1" data-event="click:replyToComment">Reply</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rewards Section -->
+                    <div id="entrepreneur-rewards" class="dashboard-section hidden">
+                        <h2 class="text-2xl font-bold mb-6">Rewards & Achievements</h2>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <!-- Current Points -->
+                            <div class="lg:col-span-1">
+                                <div class="card text-center">
+                                    <div class="card-content">
+                                        <div class="bg-secondary/10 p-6 rounded-full w-24 h-24 flex items-center justify-center mx-auto mb-4">
+                                            <i class="fas fa-star text-secondary text-3xl"></i>
+                                        </div>
+                                        <h3 class="text-2xl font-bold mb-2" data-bind="user.points">1,250</h3>
+                                        <p class="text-muted-foreground">Total Points</p>
+                                        <div class="mt-4">
+                                            <div class="bg-muted rounded-full h-2 mb-2">
+                                                <div class="bg-secondary h-2 rounded-full" style="width: 75%"></div>
+                                            </div>
+                                            <p class="text-sm text-muted-foreground">750 points to next level</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Achievements -->
+                            <div class="lg:col-span-2">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3 class="card-title">Achievements & Badges</h3>
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                            <!-- @MAP: userBadges.map(badge => ( -->
+                                            <div class="text-center p-4 border border-border rounded-lg">
+                                                <div class="bg-primary/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-lightbulb text-primary text-xl"></i>
+                                                </div>
+                                                <h4 class="font-medium text-sm" data-bind="badge.name">Idea Pioneer</h4>
+                                                <p class="text-xs text-muted-foreground" data-bind="badge.description">Posted first startup idea</p>
+                                            </div>
+                                            <!-- @END_MAP )) -->
+                                            
+                                            <div class="text-center p-4 border border-border rounded-lg">
+                                                <div class="bg-secondary/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-handshake text-secondary text-xl"></i>
+                                                </div>
+                                                <h4 class="font-medium text-sm">Connected</h4>
+                                                <p class="text-xs text-muted-foreground">Made 10+ connections</p>
+                                            </div>
+                                            
+                                            <div class="text-center p-4 border border-border rounded-lg">
+                                                <div class="bg-accent/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-thumbs-up text-accent text-xl"></i>
+                                                </div>
+                                                <h4 class="font-medium text-sm">Popular Post</h4>
+                                                <p class="text-xs text-muted-foreground">Received 20+ votes on an idea</p>
+                                            </div>
+                                            
+                                            <div class="text-center p-4 border border-border rounded-lg opacity-50">
+                                                <div class="bg-muted p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-rocket text-muted-foreground text-xl"></i>
+                                                </div>
+                                                <h4 class="font-medium text-sm">Funded Founder</h4>
+                                                <p class="text-xs text-muted-foreground">Secure first funding round</p>
+                                            </div>
+                                            
+                                            <div class="text-center p-4 border border-border rounded-lg opacity-50">
+                                                <div class="bg-muted p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-crown text-muted-foreground text-xl"></i>
+                                                </div>
+                                                <h4 class="font-medium text-sm">Top Performer</h4>
+                                                <p class="text-xs text-muted-foreground">Rank in top 10 this month</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Points History -->
+                        <div class="card mt-8">
+                            <div class="card-header">
+                                <h3 class="card-title">Recent Activity</h3>
+                            </div>
+                            <div class="card-content">
+                                <div class="space-y-4">
+                                    <!-- @MAP: recentActivity.map(activity => ( -->
+                                    <div class="flex items-center justify-between border-b border-border pb-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="bg-secondary/10 p-2 rounded-lg">
+                                                <i class="fas fa-plus text-secondary"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-sm" data-bind="activity.action">Posted new idea: EcoDelivery Platform</p>
+                                                <p class="text-xs text-muted-foreground" data-bind="activity.time">2 hours ago</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-secondary font-medium" data-bind="activity.points">+50 points</span>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                    
+                                    <div class="flex items-center justify-between border-b border-border pb-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="bg-primary/10 p-2 rounded-lg">
+                                                <i class="fas fa-handshake text-primary"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-sm">Connected with investor: Priya Patel</p>
+                                                <p class="text-xs text-muted-foreground">1 day ago</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-secondary font-medium">+25 points</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="bg-accent/10 p-2 rounded-lg">
+                                                <i class="fas fa-thumbs-up text-accent"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-sm">Received 5 votes on HealthTech idea</p>
+                                                <p class="text-xs text-muted-foreground">2 days ago</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-secondary font-medium">+15 points</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: EntrepreneurDashboard -->
+
+    <!-- @COMPONENT: InvestorDashboard -->
+    <div id="investor-dashboard" class="dashboard-view hidden">
+        <div class="flex min-h-screen bg-background">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2 class="text-xl font-bold text-primary">StartupConnect</h2>
+                    <div class="text-sm text-muted-foreground">Investor Dashboard</div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="sidebar-link active" onclick="showDashboardSection('investor-overview')">
+                        <i class="fas fa-chart-pie"></i>Overview
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('investor-profile')">
+                        <i class="fas fa-user"></i>Profile
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('investor-browse')">
+                        <i class="fas fa-search"></i>Browse Startups
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('investor-matches')">
+                        <i class="fas fa-brain"></i>AI Suggestions
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('investor-shortlist')">
+                        <i class="fas fa-bookmark"></i>Shortlisted
+                    </a>
+                    <a href="#" class="sidebar-link" onclick="showDashboardSection('investor-portfolio')">
+                        <i class="fas fa-briefcase"></i>Portfolio
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button class="btn-outline w-full text-sm" onclick="logout()">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="flex-1 flex flex-col">
+                <!-- Top Bar -->
+                <header class="dashboard-header">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h1 class="text-2xl font-bold" data-bind="user.name">Welcome, Priya!</h1>
+                            <p class="text-muted-foreground">Discover promising startups and investment opportunities</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center bg-secondary/10 px-3 py-1 rounded-full">
+                                <i class="fas fa-chart-line text-secondary mr-2"></i>
+                                <span class="font-medium" data-bind="user.investments">15 Investments</span>
+                            </div>
+                            <!-- Investor profile photo -->
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=40&h=40" alt="Investor profile" class="w-10 h-10 rounded-full" />
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Content -->
+                <main class="dashboard-content">
+                    
+                    <!-- Overview Section -->
+                    <div id="investor-overview" class="dashboard-section">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="stats-card">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground">Portfolio Companies</p>
+                                        <p class="text-2xl font-bold">15</p>
+                                    </div>
+                                    <div class="bg-primary/10 p-3 rounded-lg">
+                                        <i class="fas fa-briefcase text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground">Total Invested</p>
+                                        <p class="text-2xl font-bold">₹8.5Cr</p>
+                                    </div>
+                                    <div class="bg-secondary/10 p-3 rounded-lg">
+                                        <i class="fas fa-rupee-sign text-secondary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground">AI Matches</p>
+                                        <p class="text-2xl font-bold">28</p>
+                                    </div>
+                                    <div class="bg-accent/10 p-3 rounded-lg">
+                                        <i class="fas fa-brain text-accent"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="stats-card">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground">Success Rate</p>
+                                        <p class="text-2xl font-bold">73%</p>
+                                    </div>
+                                    <div class="bg-green-500/10 p-3 rounded-lg">
+                                        <i class="fas fa-trophy text-green-500"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- New Startup Recommendations -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">New Startup Recommendations</h3>
+                                </div>
+                                <div class="card-content space-y-4">
+                                    <!-- @MAP: newRecommendations.map(startup => ( -->
+                                    <div class="border border-border rounded-lg p-4">
+                                        <div class="flex items-start justify-between mb-3">
+                                            <h4 class="font-semibold" data-bind="startup.name">EcoDelivery Platform</h4>
+                                            <span class="bg-secondary/20 text-secondary px-2 py-1 rounded-full text-xs font-medium">92% Match</span>
+                                        </div>
+                                        <p class="text-sm text-muted-foreground mb-3" data-bind="startup.description">
+                                            Sustainable last-mile delivery using electric vehicles and AI route optimization
+                                        </p>
+                                        <div class="flex items-center justify-between text-sm">
+                                            <div class="space-y-1">
+                                                <div class="text-muted-foreground">Funding: <span class="font-medium text-foreground" data-bind="startup.funding">₹50L</span></div>
+                                                <div class="text-muted-foreground">Stage: <span data-bind="startup.stage">MVP</span></div>
+                                            </div>
+                                            <div class="space-x-2">
+                                                <button class="btn-secondary text-sm" data-event="click:shortlistStartup">Shortlist</button>
+                                                <button class="btn-primary text-sm" data-event="click:viewStartup">View Details</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                    
+                                    <div class="border border-border rounded-lg p-4">
+                                        <div class="flex items-start justify-between mb-3">
+                                            <h4 class="font-semibold">HealthTech AI Diagnostics</h4>
+                                            <span class="bg-primary/20 text-primary px-2 py-1 rounded-full text-xs font-medium">88% Match</span>
+                                        </div>
+                                        <p class="text-sm text-muted-foreground mb-3">
+                                            AI-powered early disease detection using smartphone cameras
+                                        </p>
+                                        <div class="flex items-center justify-between text-sm">
+                                            <div class="space-y-1">
+                                                <div class="text-muted-foreground">Funding: <span class="font-medium text-foreground">₹1.2Cr</span></div>
+                                                <div class="text-muted-foreground">Stage: <span>Beta Testing</span></div>
+                                            </div>
+                                            <div class="space-x-2">
+                                                <button class="btn-secondary text-sm" data-event="click:shortlistStartup">Shortlist</button>
+                                                <button class="btn-primary text-sm" data-event="click:viewStartup">View Details</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Portfolio Performance -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Portfolio Highlights</h3>
+                                </div>
+                                <div class="card-content space-y-4">
+                                    <div class="border border-border rounded-lg p-4">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold">FoodTech Solutions</h4>
+                                            <span class="text-green-600 text-sm font-medium">+45% Growth</span>
+                                        </div>
+                                        <p class="text-sm text-muted-foreground mb-2">Cloud kitchen aggregation platform</p>
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-muted-foreground">Investment: ₹25L</span>
+                                            <span class="text-muted-foreground">Current Valuation: ₹8.5Cr</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="border border-border rounded-lg p-4">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold">EduTech Regional</h4>
+                                            <span class="text-green-600 text-sm font-medium">+32% Growth</span>
+                                        </div>
+                                        <p class="text-sm text-muted-foreground mb-2">Regional language learning platform</p>
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-muted-foreground">Investment: ₹40L</span>
+                                            <span class="text-muted-foreground">Current Valuation: ₹12Cr</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="border border-border rounded-lg p-4">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <h4 class="font-semibold">AgriTech IoT</h4>
+                                            <span class="text-amber-600 text-sm font-medium">+18% Growth</span>
+                                        </div>
+                                        <p class="text-sm text-muted-foreground mb-2">Smart farming sensors and analytics</p>
+                                        <div class="flex items-center justify-between text-sm">
+                                            <span class="text-muted-foreground">Investment: ₹60L</span>
+                                            <span class="text-muted-foreground">Current Valuation: ₹15Cr</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Section -->
+                    <div id="investor-profile" class="dashboard-section hidden">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Investment Profile & Preferences</h3>
+                                <p class="text-muted-foreground">Update your preferences to receive better AI-powered startup recommendations</p>
+                            </div>
+                            <div class="card-content">
+                                <form class="space-y-6" data-implementation="Should handle profile updates">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Investment Focus Areas</label>
+                                            <div class="grid grid-cols-2 gap-2">
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">Technology</span>
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">Healthcare</span>
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">Fintech</span>
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">Education</span>
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">E-commerce</span>
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">Agriculture</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Preferred Startup Stage</label>
+                                            <div class="space-y-2">
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">Idea Stage</span>
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">MVP Development</span>
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">Product Launch</span>
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="rounded border-border mr-2" data-mock="true">
+                                                    <span class="text-sm">Growth Stage</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Typical Investment Size</label>
+                                            <select class="form-input" data-mock="true">
+                                                <option>Select Range</option>
+                                                <option>₹1L - ₹10L</option>
+                                                <option>₹10L - ₹50L</option>
+                                                <option>₹50L - ₹2Cr</option>
+                                                <option>₹2Cr - ₹10Cr</option>
+                                                <option>₹10Cr+</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Geographic Preference</label>
+                                            <select class="form-input" data-mock="true">
+                                                <option>All India</option>
+                                                <option>Mumbai & Maharashtra</option>
+                                                <option>Bangalore & Karnataka</option>
+                                                <option>Delhi NCR</option>
+                                                <option>Chennai & Tamil Nadu</option>
+                                                <option>Hyderabad & Telangana</option>
+                                                <option>Pune</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Investment Criteria & Notes</label>
+                                        <textarea rows="4" placeholder="Describe your investment philosophy, deal breakers, and what you look for in startups..." class="form-input" data-mock="true"></textarea>
+                                    </div>
+                                    
+                                    <button type="button" class="btn-primary" data-event="click:updateInvestorProfile">
+                                        Update Investment Profile
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Browse Startups Section -->
+                    <div id="investor-browse" class="dashboard-section hidden">
+                        <div class="flex flex-col lg:flex-row gap-6">
+                            <!-- Filters -->
+                            <div class="lg:w-1/4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h3 class="card-title">Filter Startups</h3>
+                                    </div>
+                                    <div class="card-content space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Industry</label>
+                                            <select class="form-input text-sm" data-mock="true">
+                                                <option>All Industries</option>
+                                                <option>Technology</option>
+                                                <option>Healthcare</option>
+                                                <option>Fintech</option>
+                                                <option>Education</option>
+                                                <option>E-commerce</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Stage</label>
+                                            <select class="form-input text-sm" data-mock="true">
+                                                <option>All Stages</option>
+                                                <option>Idea Stage</option>
+                                                <option>MVP Development</option>
+                                                <option>Product Launch</option>
+                                                <option>Growth Stage</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Funding Range</label>
+                                            <select class="form-input text-sm" data-mock="true">
+                                                <option>Any Amount</option>
+                                                <option>Under ₹10L</option>
+                                                <option>₹10L - ₹50L</option>
+                                                <option>₹50L - ₹2Cr</option>
+                                                <option>₹2Cr+</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">Location</label>
+                                            <select class="form-input text-sm" data-mock="true">
+                                                <option>All Locations</option>
+                                                <option>Mumbai</option>
+                                                <option>Bangalore</option>
+                                                <option>Delhi NCR</option>
+                                                <option>Chennai</option>
+                                                <option>Hyderabad</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <button class="btn-primary w-full text-sm" data-event="click:applyFilters">Apply Filters</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Startup Listings -->
+                            <div class="lg:w-3/4">
+                                <div class="mb-6">
+                                    <div class="flex items-center justify-between">
+                                        <h2 class="text-xl font-bold">Available Startups</h2>
+                                        <div class="flex items-center space-x-2">
+                                            <span class="text-sm text-muted-foreground">Sort by:</span>
+                                            <select class="form-input text-sm w-auto" data-mock="true">
+                                                <option>Latest</option>
+                                                <option>Funding Amount</option>
+                                                <option>Match Score</option>
+                                                <option>Stage</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-6">
+                                    <!-- @MAP: availableStartups.map(startup => ( -->
+                                    <div class="card">
+                                        <div class="card-content">
+                                            <div class="flex items-start justify-between mb-4">
+                                                <div class="flex-1">
+                                                    <div class="flex items-center space-x-2 mb-2">
+                                                        <h3 class="text-lg font-semibold" data-bind="startup.name">EcoDelivery Platform</h3>
+                                                        <span class="bg-secondary/20 text-secondary px-2 py-1 rounded-full text-xs font-medium">92% Match</span>
+                                                    </div>
+                                                    <p class="text-muted-foreground mb-3" data-bind="startup.description">
+                                                        Sustainable last-mile delivery platform using electric vehicles and AI-powered route optimization 
+                                                        to reduce carbon footprint and delivery costs in Indian metropolitan cities.
+                                                    </p>
+                                                    
+                                                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+                                                        <div>
+                                                            <span class="text-muted-foreground">Industry:</span>
+                                                            <div class="font-medium" data-bind="startup.industry">Green Tech</div>
+                                                        </div>
+                                                        <div<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Collaboration Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    sans: ["Inter", "sans-serif"],
+                }
+            },
+        }
+    };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --radius: 0.5rem;
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(221.2 83.2% 53.3%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(158.1 64.4% 51.6%);
+            --secondary-foreground: hsl(0 0% 100%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(24.6 95% 53.1%);
+            --accent-foreground: hsl(0 0% 100%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(221.2 83.2% 53.3%);
+        }
+        
+        .dark {
+            --background: hsl(222.2 84% 4.9%);
+            --foreground: hsl(210 40% 98%);
+            --card: hsl(222.2 84% 4.9%);
+            --card-foreground: hsl(210 40% 98%);
+            --popover: hsl(222.2 84% 4.9%);
+            --popover-foreground: hsl(210 40% 98%);
+            --primary: hsl(217.2 91.2% 59.8%);
+            --primary-foreground: hsl(222.2 84% 4.9%);
+            --secondary: hsl(217.2 32.6% 17.5%);
+            --secondary-foreground: hsl(210 40% 98%);
+            --muted: hsl(217.2 32.6% 17.5%);
+            --muted-foreground: hsl(215 20.2% 65.1%);
+            --accent: hsl(217.2 32.6% 17.5%);
+            --accent-foreground: hsl(210 40% 98%);
+            --destructive: hsl(0 62.8% 30.6%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(217.2 32.6% 17.5%);
+            --input: hsl(217.2 32.6% 17.5%);
+            --ring: hsl(224.3 76.3% 94.1%);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans">
+    <!-- Navigation Header -->
+    <nav class="bg-card border-b border-border sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-xl font-bold text-primary">StartupConnect</h1>
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="text-foreground hover:text-primary px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#about" class="text-muted-foreground hover:text-primary px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#features" class="text-muted-foreground hover:text-primary px-3 py-2 text-sm font-medium">Features</a>
+                        <a href="#pricing" class="text-muted-foreground hover:text-primary px-3 py-2 text-sm font-medium">Pricing</a>
+                        <button class="bg-primary text-primary-foreground px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                            Sign In
+                        </button>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-muted-foreground hover:text-foreground">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl lg:text-6xl font-bold text-foreground mb-6">
+                        Connecting Entrepreneurs, Investors & 
+                        <span class="text-primary">Mentors with AI</span>
+                    </h1>
+                    <p class="text-lg text-muted-foreground mb-8 leading-relaxed">
+                        Join India's fastest-growing startup ecosystem. Get AI-powered matches, pitch your ideas, 
+                        find funding, and accelerate your entrepreneurial journey.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold hover:bg-primary/90 transition-colors">
+                            Start Free Today
+                        </button>
+                        <button class="border border-border text-foreground px-8 py-3 rounded-lg font-semibold hover:bg-muted transition-colors">
+                            Watch Demo
+                        </button>
+                    </div>
+                    <div class="mt-8 flex items-center gap-8">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary">50K+</div>
+                            <div class="text-sm text-muted-foreground">Entrepreneurs</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-secondary">1K+</div>
+                            <div class="text-sm text-muted-foreground">Investors</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent">5K+</div>
+                            <div class="text-sm text-muted-foreground">Mentors</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <!-- Modern startup collaboration illustration -->
+                    <div class="bg-card rounded-2xl p-8 shadow-lg border border-border">
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="bg-primary/10 rounded-lg p-4 text-center">
+                                <i class="fas fa-lightbulb text-2xl text-primary mb-2"></i>
+                                <div class="text-sm font-medium">Ideas</div>
+                            </div>
+                            <div class="bg-secondary/10 rounded-lg p-4 text-center">
+                                <i class="fas fa-dollar-sign text-2xl text-secondary mb-2"></i>
+                                <div class="text-sm font-medium">Funding</div>
+                            </div>
+                            <div class="bg-accent/10 rounded-lg p-4 text-center">
+                                <i class="fas fa-users text-2xl text-accent mb-2"></i>
+                                <div class="text-sm font-medium">Mentoring</div>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-primary to-secondary rounded-lg p-4 text-white text-center">
+                            <i class="fas fa-robot text-2xl mb-2"></i>
+                            <div class="font-semibold">AI-Powered Matching</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-foreground mb-4">Our Vision</h2>
+                <p class="text-xl text-muted-foreground max-w-3xl mx-auto">
+                    Building India's largest startup collaboration platform where innovation meets opportunity, 
+                    powered by AI to create meaningful connections.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border">
+                    <div class="bg-primary/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-brain text-primary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">AI-Driven Connections</h3>
+                    <p class="text-muted-foreground">
+                        Our advanced algorithms analyze profiles, preferences, and goals to create perfect matches 
+                        between entrepreneurs, investors, and mentors.
+                    </p>
+                </div>
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border">
+                    <div class="bg-secondary/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-globe-asia text-secondary text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Local & Global Reach</h3>
+                    <p class="text-muted-foreground">
+                        Connect with startup ecosystem players across India and globally, with support for 
+                        regional languages and cultural contexts.
+                    </p>
+                </div>
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border">
+                    <div class="bg-accent/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-rocket text-accent text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Accelerated Growth</h3>
+                    <p class="text-muted-foreground">
+                        From idea validation to scaling, our platform provides tools and connections needed 
+                        to accelerate your startup journey.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-foreground mb-4">Platform Features</h2>
+                <p class="text-xl text-muted-foreground">
+                    Everything you need to build, fund, and scale your startup
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- AI Matching -->
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-br from-primary to-primary/80 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-magic text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-foreground">AI Smart Matching</h3>
+                    <p class="text-muted-foreground mb-4">
+                        Advanced AI algorithms analyze your profile, industry, stage, and goals to suggest the most relevant connections.
+                    </p>
+                    <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Industry-specific matching</li>
+                        <li>• Stage-appropriate connections</li>
+                        <li>• Real-time compatibility scoring</li>
+                    </ul>
+                </div>
+
+                <!-- Idea Pitching -->
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-br from-secondary to-secondary/80 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-presentation text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-foreground">Idea Pitching Hub</h3>
+                    <p class="text-muted-foreground mb-4">
+                        Showcase your startup ideas with multimedia presentations, get feedback, and attract potential investors.
+                    </p>
+                    <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Video pitch uploads</li>
+                        <li>• Community voting & feedback</li>
+                        <li>• Investor discovery tools</li>
+                    </ul>
+                </div>
+
+                <!-- Mentorship -->
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-br from-accent to-accent/80 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-user-graduate text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-foreground">Expert Mentorship</h3>
+                    <p class="text-muted-foreground mb-4">
+                        Connect with industry experts and experienced entrepreneurs for guidance and strategic advice.
+                    </p>
+                    <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• 1:1 mentoring sessions</li>
+                        <li>• Industry expert network</li>
+                        <li>• Flexible scheduling system</li>
+                    </ul>
+                </div>
+
+                <!-- Gamification -->
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-trophy text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-foreground">Gamified Experience</h3>
+                    <p class="text-muted-foreground mb-4">
+                        Earn points, unlock badges, and climb leaderboards as you engage with the platform and achieve milestones.
+                    </p>
+                    <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Achievement badges</li>
+                        <li>• Point-based rewards</li>
+                        <li>• Community leaderboards</li>
+                    </ul>
+                </div>
+
+                <!-- Regional Language Support -->
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-language text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-foreground">Regional Language Support</h3>
+                    <p class="text-muted-foreground mb-4">
+                        Access the platform in your preferred regional language for better communication and understanding.
+                    </p>
+                    <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Hindi, Tamil, Bengali support</li>
+                        <li>• Real-time translation</li>
+                        <li>• Cultural context awareness</li>
+                    </ul>
+                </div>
+
+                <!-- Analytics Dashboard -->
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-12 h-12 rounded-lg flex items-center justify-center mb-4">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-foreground">Analytics & Insights</h3>
+                    <p class="text-muted-foreground mb-4">
+                        Track your progress, analyze engagement metrics, and get insights to improve your startup strategy.
+                    </p>
+                    <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Engagement analytics</li>
+                        <li>• Performance insights</li>
+                        <li>• Growth tracking tools</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-muted/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-foreground mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-muted-foreground">
+                    Start free and upgrade when you're ready to accelerate
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Free Plan -->
+                <div class="bg-card rounded-xl p-8 shadow-sm border border-border">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-foreground mb-2">Freemium</h3>
+                        <div class="text-4xl font-bold text-foreground">₹0</div>
+                        <div class="text-muted-foreground">Forever free</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span class="text-muted-foreground">Basic profile creation</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span class="text-muted-foreground">5 AI matches per month</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span class="text-muted-foreground">Basic idea posting</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span class="text-muted-foreground">Community access</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span class="text-muted-foreground">Email support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-muted text-muted-foreground py-3 rounded-lg font-semibold hover:bg-muted/80 transition-colors">
+                        Get Started Free
+                    </button>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="bg-gradient-to-br from-primary to-primary/90 rounded-xl p-8 shadow-lg text-white relative">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-accent text-accent-foreground px-4 py-1 rounded-full text-sm font-medium">
+                            Most Popular
+                        </span>
+                    </div>
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Premium</h3>
+                        <div class="text-4xl font-bold">₹199</div>
+                        <div class="text-primary-foreground/80">per month</div>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Everything in Freemium</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Unlimited AI matches</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Advanced analytics dashboard</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Priority mentor scheduling</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>Video pitch hosting</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fas fa-check text-secondary"></i>
+                            <span>24/7 priority support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-white text-primary py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        Upgrade to Premium
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-4xl font-bold text-foreground mb-4">Success Stories</h2>
+                <p class="text-xl text-muted-foreground">
+                    See how our platform has helped entrepreneurs achieve their dreams
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-primary"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-foreground">Priya Sharma</div>
+                            <div class="text-sm text-muted-foreground">FinTech Startup Founder</div>
+                        </div>
+                    </div>
+                    <p class="text-muted-foreground mb-4">
+                        "Found my co-founder and lead investor through StartupConnect's AI matching. 
+                        Raised ₹50L in Series A within 6 months!"
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-secondary"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-foreground">Rajesh Kumar</div>
+                            <div class="text-sm text-muted-foreground">Angel Investor</div>
+                        </div>
+                    </div>
+                    <p class="text-muted-foreground mb-4">
+                        "The AI recommendations are incredibly accurate. Invested in 3 startups from the platform, 
+                        all showing excellent growth trajectory."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+
+                <div class="bg-card rounded-xl p-6 shadow-sm border border-border">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-accent"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-foreground">Dr. Anita Singh</div>
+                            <div class="text-sm text-muted-foreground">Mentor & Ex-CTO</div>
+                        </div>
+                    </div>
+                    <p class="text-muted-foreground mb-4">
+                        "Love mentoring young entrepreneurs here. The platform makes it easy to connect with 
+                        founders who truly need my expertise."
+                    </p>
+                    <div class="flex text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-primary to-secondary">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl lg:text-4xl font-bold text-white mb-4">
+                Ready to Accelerate Your Startup Journey?
+            </h2>
+            <p class="text-xl text-white/90 mb-8">
+                Join thousands of entrepreneurs, investors, and mentors building the future of Indian startups
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                    Start Free Account
+                </button>
+                <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors">
+                    Schedule Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-card border-t border-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-primary mb-4">StartupConnect</h3>
+                    <p class="text-muted-foreground mb-4">
+                        India's leading AI-powered startup collaboration platform connecting entrepreneurs, 
+                        investors, and mentors.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-muted-foreground hover:text-primary">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-muted-foreground hover:text-primary">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Platform</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-primary">For Entrepreneurs</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary">For Investors</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary">For Mentors</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary">AI Matching</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-primary">Blog</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary">Help Center</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary">API Documentation</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-primary">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-foreground mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="text-muted-foreground">
+                            <i class="fas fa-envelope mr-2"></i>
+                            hello@startupconnect.in
+                        </li>
+                        <li class="text-muted-foreground">
+                            <i class="fas fa-phone mr-2"></i>
+                            +91 80000 12345
+                        </li>
+                        <li class="text-muted-foreground">
+                            <i class="fas fa-map-marker-alt mr-2"></i>
+                            Bangalore, Karnataka
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-border mt-8 pt-8 text-center">
+                <p class="text-muted-foreground">
+                    © 2024 StartupConnect. All rights reserved. | 
+                    <a href="#" class="hover:text-primary">Privacy Policy</a> | 
+                    <a href="#" class="hover:text-primary">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Authentication Modal (Hidden by default) -->
+    <div id="authModal" class="fixed inset-0 bg-black/50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-card rounded-xl p-8 max-w-md w-full">
+                <h3 class="text-2xl font-bold text-foreground mb-6 text-center">Join StartupConnect</h3>
+                
+                <!-- Role Selection -->
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-foreground mb-3">I am a:</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <button class="role-btn p-3 border border-border rounded-lg text-center hover:border-primary focus:border-primary focus:bg-primary/5 transition-colors" data-role="entrepreneur">
+                            <i class="fas fa-lightbulb text-primary mb-1 block"></i>
+                            <span class="text-xs font-medium">Entrepreneur</span>
+                        </button>
+                        <button class="role-btn p-3 border border-border rounded-lg text-center hover:border-primary focus:border-primary focus:bg-primary/5 transition-colors" data-role="investor">
+                            <i class="fas fa-dollar-sign text-secondary mb-1 block"></i>
+                            <span class="text-xs font-medium">Investor</span>
+                        </button>
+                        <button class="role-btn p-3 border border-border rounded-lg text-center hover:border-primary focus:border-primary focus:bg-primary/5 transition-colors" data-role="mentor">
+                            <i class="fas fa-user-graduate text-accent mb-1 block"></i>
+                            <span class="text-xs font-medium">Mentor</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form Fields -->
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-1">Full Name</label>
+                        <input type="text" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="Enter your full name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-1">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="Enter your email">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-foreground mb-1">Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-ring" placeholder="Create a password">
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-primary-foreground py-2 rounded-md font-semibold hover:bg-primary/90 transition-colors">
+                        Create Account
+                    </button>
+                </form>
+                
+                <p class="text-center text-sm text-muted-foreground mt-4">
+                    Already have an account? <a href="#" class="text-primary hover:underline">Sign in</a>
+                </p>
+                
+                <button id="closeModal" class="absolute top-4 right-4 text-muted-foreground hover:text-foreground">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Preview Modal -->
+    <div id="dashboardPreview" class="fixed inset-0 bg-black/50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-card rounded-xl max-w-6xl w-full max-h-[90vh] overflow-auto">
+                <!-- Dashboard Header -->
+                <div class="flex items-center justify-between p-6 border-b border-border">
+                    <h3 class="text-2xl font-bold text-foreground">Entrepreneur Dashboard</h3>
+                    <button id="closeDashboard" class="text-muted-foreground hover:text-foreground">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Dashboard Content -->
+                <div class="flex">
+                    <!-- Sidebar -->
+                    <div class="w-64 bg-muted/50 p-6">
+                        <div class="space-y-2">
+                            <a href="#" class="flex items-center px-3 py-2 text-primary bg-primary/10 rounded-lg">
+                                <i class="fas fa-tachometer-alt mr-3"></i>
+                                Dashboard
+                            </a>
+                            <a href="#" class="flex items-center px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg">
+                                <i class="fas fa-user mr-3"></i>
+                                Profile
+                            </a>
+                            <a href="#" class="flex items-center px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg">
+                                <i class="fas fa-lightbulb mr-3"></i>
+                                My Ideas
+                            </a>
+                            <a href="#" class="flex items-center px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg">
+                                <i class="fas fa-handshake mr-3"></i>
+                                Connections
+                            </a>
+                            <a href="#" class="flex items-center px-3 py-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg">
+                                <i class="fas fa-trophy mr-3"></i>
+                                Achievements
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Content -->
+                    <div class="flex-1 p-6">
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-4 gap-4 mb-6">
+                            <div class="bg-primary/10 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-primary">12</div>
+                                <div class="text-sm text-muted-foreground">AI Matches</div>
+                            </div>
+                            <div class="bg-secondary/10 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-secondary">3</div>
+                                <div class="text-sm text-muted-foreground">Active Ideas</div>
+                            </div>
+                            <div class="bg-accent/10 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-accent">250</div>
+                                <div class="text-sm text-muted-foreground">Points Earned</div>
+                            </div>
+                            <div class="bg-purple-100 rounded-lg p-4">
+                                <div class="text-2xl font-bold text-purple-600">5</div>
+                                <div class="text-sm text-muted-foreground">Badges</div>
+                            </div>
+                        </div>
+                        
+                        <!-- AI Matches Section -->
+                        <div class="bg-white rounded-lg border border-border p-6 mb-6">
+                            <h4 class="text-lg font-semibold text-foreground mb-4">AI-Recommended Matches</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="border border-border rounded-lg p-4">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center mr-3">
+                                            <i class="fas fa-dollar-sign text-secondary"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium">Rahul Investor</div>
+                                            <div class="text-sm text-muted-foreground">Seed Stage FinTech</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm text-muted-foreground mb-3">
+                                        Match Score: <span class="text-secondary font-medium">92%</span>
+                                    </div>
+                                    <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm hover:bg-primary/90">
+                                        Connect
+                                    </button>
+                                </div>
+                                <div class="border border-border rounded-lg p-4">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center mr-3">
+                                            <i class="fas fa-user-graduate text-accent"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-medium">Dr. Priya Mentor</div>
+                                            <div class="text-sm text-muted-foreground">Tech Strategy Expert</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm text-muted-foreground mb-3">
+                                        Match Score: <span class="text-secondary font-medium">88%</span>
+                                    </div>
+                                    <button class="bg-primary text-primary-foreground px-4 py-2 rounded text-sm hover:bg-primary/90">
+                                        Request Mentorship
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="bg-white rounded-lg border border-border p-6">
+                            <h4 class="text-lg font-semibold text-foreground mb-4">Recent Activity</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-star text-primary text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm">Your idea "AI Healthcare Assistant" received 15 votes</div>
+                                        <div class="text-xs text-muted-foreground">2 hours ago</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-handshake text-secondary text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm">New match found: TechVenture Capital</div>
+                                        <div class="text-xs text-muted-foreground">1 day ago</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fas fa-trophy text-accent text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm">Earned "Pitch Master" badge</div>
+                                        <div class="text-xs text-muted-foreground">3 days ago</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Basic JavaScript for demo interactions
+        (function() {
+            // Modal functionality
+            const authModal = document.getElementById('authModal');
+            const dashboardPreview = document.getElementById('dashboardPreview');
+            const closeModal = document.getElementById('closeModal');
+            const closeDashboard = document.getElementById('closeDashboard');
+            
+            // Open auth modal when sign in buttons are clicked
+            document.querySelectorAll('button').forEach(button => {
+                if (button.textContent.includes('Sign In') || button.textContent.includes('Start Free') || button.textContent.includes('Upgrade')) {
+                    button.addEventListener('click', () => {
+                        authModal.classList.remove('hidden');
+                    });
+                }
+            });
+            
+            // Close modals
+            closeModal?.addEventListener('click', () => {
+                authModal.classList.add('hidden');
+            });
+            
+            closeDashboard?.addEventListener('click', () => {
+                dashboardPreview.classList.add('hidden');
+            });
+            
+            // Role selection
+            document.querySelectorAll('.role-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('border-primary', 'bg-primary/5'));
+                    btn.classList.add('border-primary', 'bg-primary/5');
+                });
+            });
+            
+            // Demo dashboard preview
+            document.querySelector('form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                authModal.classList.add('hidden');
+                // Simulate delay
+                setTimeout(() => {
+                    dashboardPreview.classList.remove('hidden');
+                }, 500);
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.querySelector('.md\\:hidden button');
+            mobileMenuBtn?.addEventListener('click', () => {
+                // TODO: Implement mobile menu toggle
+                console.log('Mobile menu toggle - to be implemented');
+            });
+        })();
+    </script>
+</body>
+</html>
